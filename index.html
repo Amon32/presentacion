@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medios y Canales de Transmisión de Datos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --secondary: #34a853;
+            --accent: #ea4335;
+            --dark: #202124;
+            --light: #f8f9fa;
+            --gray: #5f6368;
+            --light-gray: #dadce0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            border-radius: 8px;
+            background: #f9f9f9;
+            border-left: 5px solid var(--primary);
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .card h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card h3 i {
+            margin-right: 10px;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .feature {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 3px solid var(--accent);
+        }
+        
+        .feature h4 {
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        
+        .applications {
+            margin-top: 20px;
+        }
+        
+        .app-item {
+            background: white;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .app-item h4 {
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+        
+        .app-item p {
+            font-style: italic;
+            color: var(--gray);
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        
+        .comparison-table th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 500;
+        }
+        
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .comparison-table tr:hover {
+            background-color: #f1f8ff;
+        }
+        
+        .highlight {
+            background-color: #e8f0fe;
+            font-weight: 500;
+        }
+        
+        .conclusion {
+            background: linear-gradient(135deg, #f9f9f9, #e8f0fe);
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        
+        .conclusion h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .conclusion ul {
+            padding-left: 20px;
+        }
+        
+        .conclusion li {
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--gray);
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+            
+            .comparison-table th, 
+            .comparison-table td {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Medios y Canales de Transmisión de Datos</h1>
+            <p class="subtitle">Análisis comparativo de tecnologías de comunicación: características, ventajas, desventajas y aplicaciones prácticas</p>
+        </header>
+        
+        <div class="content">
+            <div class="tabs">
+                <button class="tab active" onclick="openTab(event, 'medios')">Medios de Transmisión</button>
+                <button class="tab" onclick="openTab(event, 'canales')">Canales de Transmisión</button>
+                <button class="tab" onclick="openTab(event, 'comparativa')">Tabla Comparativa</button>
+                <button class="tab" onclick="openTab(event, 'conclusiones')">Conclusiones</button>
+            </div>
+            
+            <div id="medios" class="tab-content active">
+                <div class="section">
+                    <h2><i class="fas fa-satellite"></i> Satélites</h2>
+                    <div class="card">
+                        <h3><i class="fas fa-info-circle"></i> Características y Técnicas</h3>
+                        <p>Los satélites de comunicación operan en órbita (geoestacionaria o LEO) y usan transpondedores para recibir, amplificar y retransmitir señales. Utilizan bandas de frecuencia como Ku-band (12-18 GHz) y Ka-band (26.5-40 GHz). Técnicas como modulación QPSK y espectro ensanchado optimizan la eficiencia espectral.</p>
+                        
+                        <div class="features">
+                            <div class="feature">
+                                <h4>Ventajas</h4>
+                                <ul>
+                                    <li>Cobertura global (ideal para áreas remotas)</li>
+                                    <li>Capacidad de broadcast (un emisor atiende múltiples receptores)</li>
+                                    <li>Inmune a desastres terrestres (terremotos, inundaciones)</li>
+                                </ul>
+                            </div>
+                            <div class="feature">
+                                <h4>Desventajas</h4>
+                                <ul>
+                                    <li>Latencia alta (250-500 ms en geoestacionarios)</li>
+                                    <li>Coste elevado de lanzamiento y mantenimiento</li>
+                                    <li>Vulnerable a condiciones climáticas ("rain fade")</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="applications">
+                            <h3><i class="fas fa-laptop"></i> Aplicaciones Prácticas</h3>
+                            <div class="app-item">
+                                <h4>Televisión por satélite (ej: DirecTV)</h4>
+                                <p><strong>¿Por qué se usa?</strong> Permite llegar a zonas rurales sin infraestructura terrestre.</p>
+                            </div>
+                            <div class="app-item">
+                                <h4>Internet en zonas aisladas (ej: Starlink)</h4>
+                                <p><strong>¿Por qué se usa?</strong> Ofrece conectividad donde cables o fibra son inviables.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2><i class="fas fa-network-wired"></i> Cables (Par Trenzado)</h2>
+                    <div class="card">
+                        <h3><i class="fas fa-info-circle"></i> Características y Técnicas</h3>
+                        <p>Pares de hilos de cobre trenzados para reducir interferencias electromagnéticas. Categorías como Cat6 (hasta 10 Gbps) o Cat5e (1 Gbps). Técnicas: modulación DMT (en DSL) y cancelación de eco.</p>
+                        
+                        <div class="features">
+                            <div class="feature">
+                                <h4>Ventajas</h4>
+                                <ul>
+                                    <li>Bajo coste y fácil instalación</li>
+                                    <li>Compatible con infraestructuras existentes (ej: telefonía fija)</li>
+                                    <li>Buena para distancias cortas</li>
+                                </ul>
+                            </div>
+                            <div class="feature">
+                                <h4>Desventajas</h4>
+                                <ul>
+                                    <li>Atenuación rápida (limita distancia a 100 m en Ethernet)</li>
+                                    <li>Susceptible a interferencias electromagnéticas (EMI) y diafonía</li>
+                                    <li>Ancho de banda inferior a fibra óptica</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="applications">
+                            <h3><i class="fas fa-laptop"></i> Aplicaciones Prácticas</h3>
+                            <div class="app-item">
+                                <h4>Redes LAN (ej: oficinas con Ethernet)</h4>
+                                <p><strong>¿Por qué se usa?</strong> Equilibra coste y rendimiento para distancias cortas.</p>
+                            </div>
+                            <div class="app-item">
+                                <h4>Líneas DSL para internet doméstico</h4>
+                                <p><strong>¿Por qué se usa?</strong> Aprovecha la red telefónica existente sin nuevas obras.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2><i class="fas fa-broadcast-tower"></i> Fibra Óptica</h2>
+                    <div class="card">
+                        <h3><i class="fas fa-info-circle"></i> Características y Técnicas</h3>
+                        <p>Transmite datos como pulsos de luz a través de filamentos de vidrio o plástico. Tipos: monomodo (larga distancia) y multimodo (corta distancia). Técnicas: multiplexación por división de longitud de onda (WDM) y amplificadores ópticos.</p>
+                        
+                        <div class="features">
+                            <div class="feature">
+                                <h4>Ventajas</h4>
+                                <ul>
+                                    <li>Ancho de banda masivo (hasta 100 Tbps en laboratorios)</li>
+                                    <li>Inmunidad total a EMI y baja atenuación (hasta 100 km sin repetidores)</li>
+                                    <li>Alta seguridad (difícil de interceptar sin detección)</li>
+                                </ul>
+                            </div>
+                            <div class="feature">
+                                <h4>Desventajas</h4>
+                                <ul>
+                                    <li>Coste elevado de instalación y equipos</li>
+                                    <li>Fragilidad y complejidad en reparaciones</li>
+                                    <li>Requiere conversores óptico-eléctricos</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="applications">
+                            <h3><i class="fas fa-laptop"></i> Aplicaciones Prácticas</h3>
+                            <div class="app-item">
+                                <h4>Backbone de internet (ej: conexiones entre ciudades)</h4>
+                                <p><strong>¿Por qué se usa?</strong> Máxima velocidad y fiabilidad para grandes volúmenes de datos.</p>
+                            </div>
+                            <div class="app-item">
+                                <h4>Fibra hasta el hogar (FTTH, ej: Movistar Fibra)</h4>
+                                <p><strong>¿Por qué se usa?</strong> Ofrece simetría en subida/bajada y estabilidad para streaming 4K.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="canales" class="tab-content">
+                <div class="section">
+                    <h2><i class="fas fa-phone"></i> Canal Telefónico</h2>
+                    <div class="card">
+                        <h3><i class="fas fa-info-circle"></i> Características y Técnicas</h3>
+                        <p>Diseñado para voz analógica (300-3400 Hz), ahora usado para datos mediante DSL (Digital Subscriber Line). Técnicas: modulación OFDM y filtros adaptativos para separar voz/datos.</p>
+                        
+                        <div class="features">
+                            <div class="feature">
+                                <h4>Ventajas</h4>
+                                <ul>
+                                    <li>Aprovecha infraestructura telefónica global</li>
+                                    <li>Coste bajo para usuarios finales</li>
+                                </ul>
+                            </div>
+                            <div class="feature">
+                                <h4>Desventajas</h4>
+                                <ul>
+                                    <li>Ancho de banda limitado (hasta 100 Mbps en VDSL2)</li>
+                                    <li>Sensible a ruido y calidad de la línea</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="applications">
+                            <h3><i class="fas fa-laptop"></i> Aplicaciones Prácticas</h3>
+                            <div class="app-item">
+                                <h4>Internet rural mediante ADSL</h4>
+                                <p><strong>¿Por qué se usa?</strong> Única opción viable donde fibra o cable no llegan.</p>
+                            </div>
+                            <div class="app-item">
+                                <h4>Servicios de fax y telefonía IP</h4>
+                                <p><strong>¿Por qué se usa?</strong> Compatibilidad con sistemas heredados y bajo ancho de banda.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2><i class="fas fa-wifi"></i> Canal Inalámbrico</h2>
+                    <div class="card">
+                        <h3><i class="fas fa-info-circle"></i> Características y Técnicas</h3>
+                        <p>Usa ondas de radio (RF) en bandas como 2.4 GHz (Wi-Fi) o 5G (24-39 GHz). Técnicas: MIMO (múltiples antenas), OFDMA y beamforming.</p>
+                        
+                        <div class="features">
+                            <div class="feature">
+                                <h4>Ventajas</h4>
+                                <ul>
+                                    <li>Movilidad y flexibilidad</li>
+                                    <li>Despliegue rápido en zonas urbanas</li>
+                                </ul>
+                            </div>
+                            <div class="feature">
+                                <h4>Desventajas</h4>
+                                <ul>
+                                    <li>Interferencias (otros dispositivos, obstáculos)</li>
+                                    <li>Seguridad crítica (vulnerable a ataques como "evil twin")</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="applications">
+                            <h3><i class="fas fa-laptop"></i> Aplicaciones Prácticas</h3>
+                            <div class="app-item">
+                                <h4>Redes Wi-Fi en hogares/oficinas</h4>
+                                <p><strong>¿Por qué se usa?</strong> Conveniencia y eliminación de cables.</p>
+                            </div>
+                            <div class="app-item">
+                                <h4>Redes 5G para IoT urbano</h4>
+                                <p><strong>¿Por qué se usa?</strong> Baja latencia (1 ms) y soporte para miles de dispositivos/km².</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2><i class="fas fa-server"></i> Canal de Redes de Datos</h2>
+                    <div class="card">
+                        <h3><i class="fas fa-info-circle"></i> Características y Técnicas</h3>
+                        <p>Canales dedicados a tráfico digital (ej: Ethernet, IP). Técnicas: conmutación de paquetes, QoS (Calidad de Servicio) y protocolos TCP/IP.</p>
+                        
+                        <div class="features">
+                            <div class="feature">
+                                <h4>Ventajas</h4>
+                                <ul>
+                                    <li>Escalabilidad y flexibilidad</li>
+                                    <li>Soporte para múltiples servicios (voz, video, datos)</li>
+                                </ul>
+                            </div>
+                            <div class="feature">
+                                <h4>Desventajas</h4>
+                                <ul>
+                                    <li>Complejidad en gestión</li>
+                                    <li>Dependencia de infraestructura física</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="applications">
+                            <h3><i class="fas fa-laptop"></i> Aplicaciones Prácticas</h3>
+                            <div class="app-item">
+                                <h4>Redes corporativas (LAN/WAN)</h4>
+                                <p><strong>¿Por qué se usa?</strong> Permite compartir recursos (servidores, impresoras) con seguridad.</p>
+                            </div>
+                            <div class="app-item">
+                                <h4>Internet global</h4>
+                                <p><strong>¿Por qué se usa?</strong> Estándar universal para interconectar redes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="comparativa" class="tab-content">
+                <h2>Tabla Comparativa: Medios y Canales de Transmisión</h2>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Aspecto</th>
+                            <th>Satélites</th>
+                            <th>Cables (Par Trenzado)</th>
+                            <th>Fibra Óptica</th>
+                            <th>Canal Telefónico</th>
+                            <th>Canal Inalámbrico</th>
+                            <th>Redes de Datos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="highlight">Ancho de Banda</td>
+                            <td>50-100 Mbps (por transpondedor)</td>
+                            <td>1-10 Gbps (Cat6a)</td>
+                            <td>1-100 Tbps (WDM)</td>
+                            <td>1-100 Mbps (DSL)</td>
+                            <td>100 Mbps-20 Gbps (5G)</td>
+                            <td>1 Mbps-400 Gbps (Ethernet)</td>
+                        </tr>
+                        <tr>
+                            <td class="highlight">Distancia Efectiva</td>
+                            <td>Global (geoestacionarios)</td>
+                            <td>100 m (Ethernet) / 5 km (DSL)</td>
+                            <td>10-100 km (monomodo)</td>
+                            <td>1-5 km (depende de DSL)</td>
+                            <td>100 m (Wi-Fi) / 1-5 km (5G)</td>
+                            <td>Global (Internet)</td>
+                        </tr>
+                        <tr>
+                            <td class="highlight">Inmunidad al Ruido</td>
+                            <td>Baja (vulnerable a clima)</td>
+                            <td>Baja (susceptible a EMI)</td>
+                            <td>Muy alta (inmune a EMI)</td>
+                            <td>Baja (ruido en línea)</td>
+                            <td>Media (interferencias RF)</td>
+                            <td>Alta (con fibra) / Media (cobre)</td>
+                        </tr>
+                        <tr>
+                            <td class="highlight">Aplicación 1</td>
+                            <td>TV por satélite (cobertura remota)</td>
+                            <td>Ethernet en oficinas (coste-beneficio)</td>
+                            <td>Backbone internet (alta velocidad)</td>
+                            <td>Internet rural (infraexistente)</td>
+                            <td>Wi-Fi doméstica (movilidad)</td>
+                            <td>Redes corporativas (recursos compartidos)</td>
+                        </tr>
+                        <tr>
+                            <td class="highlight">Aplicación 2</td>
+                            <td>Internet en alta mar (Starlink)</td>
+                            <td>Telefonía fija (bajo coste)</td>
+                            <td>FTTH (simetría subida/bajada)</td>
+                            <td>Fax (compatibilidad)</td>
+                            <td>5G para IoT (baja latencia)</td>
+                            <td>Internet global (estandarización)</td>
+                        </tr>
+                        <tr>
+                            <td class="highlight">Razón de Elección</td>
+                            <td>Cobertura sin infraestructura terrestre</td>
+                            <td>Bajo coste y facilidad de instalación</td>
+                            <td>Máxima velocidad y distancia</td>
+                            <td>Aprovecha red telefónica</td>
+                            <td>Movilidad y despliegue rápido</td>
+                            <td>Flexibilidad y escalabilidad</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="conclusiones" class="tab-content">
+                <div class="conclusion">
+                    <h2>Conclusiones</h2>
+                    <ul>
+                        <li><strong>Fibra óptica</strong> domina en velocidad y seguridad para infraestructuras críticas como backbones de internet y conexiones FTTH.</li>
+                        <li><strong>El canal inalámbrico</strong> es esencial para movilidad y aplicaciones IoT, especialmente con tecnologías como 5G que ofrecen baja latencia.</li>
+                        <li><strong>Los satélites</strong> son fundamentales para democratizar el acceso global a internet en zonas remotas donde otras tecnologías no llegan.</li>
+                        <li><strong>Los cables de par trenzado</strong> siguen siendo relevantes por su equilibrio entre coste y rendimiento en redes locales y conexiones DSL.</li>
+                        <li><strong>El canal telefónico</strong> mantiene su importancia al aprovechar infraestructuras existentes para servicios básicos de internet.</li>
+                        <li><strong>Las redes de datos</strong> son la base de internet moderno, ofreciendo flexibilidad y estandarización para interconectar sistemas diversos.</li>
+                    </ul>
+                    <p style="margin-top: 20px;">La selección de medios y canales debe equilibrar <strong>coste, rendimiento y contexto geográfico</strong>. Mientras la fibra óptica lidera en entornos críticos, el canal inalámbrico y los satélites son esenciales para extender la conectividad global.</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 Investigación sobre Medios y Canales de Transmisión | Todos los derechos reservados</p>
+        </footer>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tabs;
+            
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            
+            tabs = document.getElementsByClassName("tab");
+            for (i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove("active");
+            }
+            
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+        
+        // Efecto de resaltado en tabla
+        document.addEventListener('DOMContentLoaded', function() {
+            const tableRows = document.querySelectorAll('.comparison-table tbody tr');
+            
+            tableRows.forEach(row => {
+                row.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = '#e8f0fe';
+                });
+                
+                row.addEventListener('mouseleave', function() {
+                    this.style.backgroundColor = '';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
